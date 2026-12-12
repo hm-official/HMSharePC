@@ -1,0 +1,20 @@
+name: Build Windows EXE
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python make_icon.py
+      - run: pyinstaller --noconfirm --onefile --windowed --name HMShare --icon icon.ico --add-data "index.html;." hmshare_pc.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HMShare-Windows
+          path: dist/HMShare.exe
