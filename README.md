@@ -1,5 +1,33 @@
 # HM Share for Windows
-PC companion of the HM Share Android app (same protocol).
-- Receive / Share: shows a QR + PIN. In the phone app tap Send and scan it, or open the address in any browser.
-- Connect to phone: enter the address + PIN shown on the phone's Receive screen.
-Received files are saved to Downloads\HMShare. Build: push to GitHub, run Actions > Build Windows EXE.
+
+ফোনের HM Share অ্যাপের সাথে যুক্ত হয়ে পিসি থেকে ফাইল পাঠানো/নেওয়ার ইনস্টলযোগ্য Windows অ্যাপ।
+
+## ইনস্টলার বানানো (GitHub Actions)
+1. এই ফোল্ডারটা একটা GitHub রিপোজিটরিতে push করুন (main ব্রাঞ্চ)।
+2. Actions → "Build Windows installer" চলার পর Artifacts থেকে `HMShare-PC` নামান।
+3. ভিতরে `HMShare-PC-Setup-….exe` (ইনস্টলার) ও `HMShare-PC-Portable-….exe` (ইনস্টল ছাড়া) পাবেন।
+
+নিজের পিসিতে বানাতে: Node.js 20 ইনস্টল করে `npm install` তারপর `npm run dist`। ফাইল `dist` ফোল্ডারে আসবে।
+টেস্ট চালাতে: `npm start`।
+
+## বারবার যুক্ত হওয়া লাগবে না
+- প্রথমবার পিন দিয়ে যুক্ত হলে ফোন মনে থাকে (পিন Windows অ্যাকাউন্টের এনক্রিপশনে সেভ)। পরের বার অ্যাপ নিজে ফোন খুঁজে যুক্ত হয়।
+- ফোনের **Settings → PIN → My own** দিয়ে নিজের স্থায়ী পিন দিন। তাহলে পিন আর বদলাবে না, পুরোপুরি অটো কানেক্ট হবে।
+- "Start with Windows" চালু থাকলে পিসি চালু হলে অ্যাপ ট্রে-তে চুপচাপ চলে, ফোনের গ্রহণ চালু হলেই যুক্ত হয়ে নোটিফিকেশন দেয়। উইন্ডো বন্ধ করলে ট্রে-তে চলতে থাকে।
+- সংযোগ ছিঁড়ে গেলে নিজে থেকেই আবার ফোনের অপেক্ষায় থাকে।
+- অটো-স্টার্টের জন্য ইনস্টলার দিয়ে ইনস্টল করা দরকার।
+
+## অ্যাপ "মুছে যাচ্ছে" মনে হলে
+1. ডাউনলোড করা ZIP আগে **Extract All** করুন। ZIP-এর ভিতর থেকে সরাসরি .exe চালাবেন না, তাতে Windows ফাইলটা অস্থায়ী ফোল্ডারে চালায় আর পরে সেটা মুছে যায়।
+2. `HMShare-PC-Setup` একবার চালিয়ে ইনস্টল করুন। এরপর শুধু Desktop বা Start menu-র **HM Share** শর্টকাট দিয়ে খুলুন। Setup আর চালাতে হবে না।
+3. তারপরও গায়েব হলে: Windows Security → Virus & threat protection → Protection history দেখুন। সেখানে HM Share "Quarantined" থাকলে Restore দিয়ে Allow করুন।
+
+## ব্যবহার
+1. ফোনে HM Share → গ্রহণ (Receive)। ফোন ও পিসি একই Wi-Fi/হটস্পটে রাখুন।
+2. পিসির অ্যাপ নিজে ফোন খুঁজে বের করবে। না পেলে ফোনের ঠিকানা (যেমন 192.168.0.12:8080) বা পুরো লিংক লিখুন।
+3. ফোনের পিন দিয়ে Connect।
+4. পাওয়া ফাইল নিজে থেকেই `Downloads\HMShare`-এ সেভ হয়। File → Save folder থেকে বদলানো যায়।
+
+Ctrl+L বা নিচের ডান কোণের ⇄ বোতামে অন্য ফোনে যুক্ত হওয়া যায়।
+
+নোট: ইনস্টলার সাইন করা নেই, তাই Windows SmartScreen প্রথমবার "Unknown publisher" দেখাতে পারে। "More info → Run anyway" চাপুন।
